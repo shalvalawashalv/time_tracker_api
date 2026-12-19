@@ -39,14 +39,14 @@ async def get_sessions_endpoint(
     db: AsyncSession = Depends(get_db),
 ):
     try:
-        result = await get_sessions(db, activity_id, is_active)
+        sessions = await get_sessions(db, activity_id, is_active)
     except ActivityNotFoundError:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Activity not found",
         )
 
-    return result
+    return sessions
 
 
 @router.get("/{session_id}", response_model=TimeSessionRead)
